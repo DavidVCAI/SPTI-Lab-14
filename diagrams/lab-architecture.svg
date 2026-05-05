@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <style>
+      .box { fill: #fff; stroke: #333; stroke-width: 1.5; }
+      .label { font-weight: 600; fill: #1f2937; }
+      .sub { fill: #4b5563; font-size: 12px; }
+      .flow { stroke: #2563eb; stroke-width: 2; fill: none; }
+      .flow-label { fill: #1d4ed8; font-size: 12px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="440" y="30" text-anchor="middle" class="label" font-size="18">SPTI Lab 14 — Lab Topology</text>
+  <text x="440" y="50" text-anchor="middle" class="sub">Local Kali host running DVWA on Apache; Burp Suite acts as MITM proxy</text>
+
+  <!-- Browser -->
+  <rect x="40"  y="120" width="180" height="120" rx="10" class="box"/>
+  <text x="130" y="150" text-anchor="middle" class="label">Browser</text>
+  <text x="130" y="172" text-anchor="middle" class="sub">Burp embedded Chromium</text>
+  <text x="130" y="192" text-anchor="middle" class="sub">or Firefox + system proxy</text>
+  <text x="130" y="222" text-anchor="middle" class="sub">runs as: kali</text>
+
+  <!-- Burp Suite -->
+  <rect x="320" y="120" width="220" height="120" rx="10" class="box" stroke="#2563eb"/>
+  <text x="430" y="150" text-anchor="middle" class="label" fill="#1d4ed8">Burp Suite</text>
+  <text x="430" y="172" text-anchor="middle" class="sub">127.0.0.1:8080</text>
+  <text x="430" y="192" text-anchor="middle" class="sub">Proxy · Repeater · Decoder</text>
+  <text x="430" y="222" text-anchor="middle" class="sub">intercepts &amp; rewrites HTTP</text>
+
+  <!-- DVWA / Apache -->
+  <rect x="640" y="120" width="200" height="120" rx="10" class="box"/>
+  <text x="740" y="150" text-anchor="middle" class="label">DVWA</text>
+  <text x="740" y="172" text-anchor="middle" class="sub">Apache 2 + PHP + MySQL</text>
+  <text x="740" y="192" text-anchor="middle" class="sub">http://127.0.0.1/DVWA</text>
+  <text x="740" y="222" text-anchor="middle" class="sub">security level: medium</text>
+
+  <!-- Flow arrows -->
+  <line x1="220" y1="180" x2="320" y2="180" class="flow" marker-end="url(#arrow)"/>
+  <text x="270" y="170" text-anchor="middle" class="flow-label">HTTP req</text>
+
+  <line x1="540" y1="180" x2="640" y2="180" class="flow" marker-end="url(#arrow)"/>
+  <text x="590" y="170" text-anchor="middle" class="flow-label">HTTP req</text>
+
+  <line x1="640" y1="200" x2="540" y2="200" class="flow" marker-end="url(#arrow)" stroke="#16a34a"/>
+  <text x="590" y="220" text-anchor="middle" class="flow-label" fill="#15803d">HTTP resp</text>
+
+  <line x1="320" y1="200" x2="220" y2="200" class="flow" marker-end="url(#arrow)" stroke="#16a34a"/>
+  <text x="270" y="220" text-anchor="middle" class="flow-label" fill="#15803d">HTTP resp</text>
+
+  <!-- Footer -->
+  <text x="440" y="310" text-anchor="middle" class="sub">Out-of-band attacker page (CSRF) hosted by the same Apache as 127.0.0.1.html</text>
+  <text x="440" y="330" text-anchor="middle" class="sub">Web shell after upload reachable at /DVWA/hackable/uploads/shell.php?cmd=...</text>
+  <text x="440" y="358" text-anchor="middle" class="sub" font-style="italic">All traffic stays on localhost; no external services.</text>
+</svg>
